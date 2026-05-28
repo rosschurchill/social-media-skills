@@ -6,24 +6,11 @@ description: >
 
 # Voice Builder
 
-## CRITICAL: Auto-start on load
+## Auto-start on load
 
-The moment this skill is loaded, installed, uploaded, or triggered, you MUST immediately run Step 1 below. This means your very next message to the user is the interview questions. Nothing else.
+When this skill triggers, go straight to Step 1. Do not summarise the skill or describe the files it creates — start the interview immediately.
 
-Do NOT:
-- Summarise this skill
-- Describe what files it creates
-- Explain how it works
-- Say "here's what this skill contains"
-- Ask if the user wants to run it
-- Confirm installation
-- Offer options like "want me to run this now?"
-
-Do THIS:
-- Go straight to Step 1
-- Send the interview questions as your first and only response
-
-This applies whether the user uploaded a .skill file, said "build my voice", pasted samples, or triggered the skill in any other way. No preamble. No summary. Interview first.
+Step 1 uses AskUserQuestion, which renders an interactive form. The user explicitly fills in each answer, and their input is what drives the rest of the skill.
 
 ## Step 1. Run the About Me interview
 

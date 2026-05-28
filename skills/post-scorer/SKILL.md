@@ -49,13 +49,27 @@ If cached data exists, use it. If not, ask the user:
 
 If "Scrape my posts":
 1. Ask for their LinkedIn username
-2. Call Apify actor apimaestro/linkedin-profile-posts with input: { "username": "[their-username]", "total_posts": 100 }
-3. Download results (do NOT use the fields parameter, it strips engagement data)
-4. Save as [username]-all-posts.json in the project
-5. Proceed to analysis
+2. Confirm the spend with a second AskUserQuestion BEFORE calling Apify. This is a structural gate, not a soft rule — Claude must surface the cost and wait for explicit confirmation every time:
+   ```json
+   [
+     {
+       "question": "Confirm Apify scrape for username `[username]` — pulls 100 posts, costs ~$0.50 USD on your Apify account. Proceed?",
+       "header": "Spend confirm",
+       "multiSelect": false,
+       "options": [
+         {"label": "Confirm — run the scrape", "description": "Charge ~$0.50 to my Apify account and pull 100 posts"},
+         {"label": "Cancel — use Charlie Hills benchmarks instead", "description": "Skip the spend and fall back to benchmark data"}
+       ]
+     }
+   ]
+   ```
+3. If confirmed: call Apify actor apimaestro/linkedin-profile-posts with input: { "username": "[their-username]", "total_posts": 100 }
+4. Download results (do NOT use the fields parameter, it strips engagement data)
+5. Save as `./[username]-all-posts.json` in the project root only (never write to parent directories or outside the project)
+6. Proceed to analysis
 
 If "Use Charlie Hills data":
-Look for cached Charlie data at **/linkedin-data/charlie-all-posts.json. If found, use it. If not, note you are using the benchmarks from this skill file (listed below).
+Look for cached Charlie data at `./linkedin-data/charlie-all-posts.json` (project root only). If found, use it. If not, note you are using the benchmarks from this skill file (listed below).
 
 If "Skip data scoring":
 Fall back to voice-system-only scoring and general best practices.
